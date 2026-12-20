@@ -1,15 +1,16 @@
-Hold Alt to see your whole base at a glance: which crops are growing, which are ready, and which machines are stuck and why.
+Hold Alt to see what every farm and machine in your base is doing.
 
-[b]Needs Meitou[/b], the open-source Kenshi client. Tested on Meitou 0.39.1. Start with Play, not Continue, the first time.
+[b]Needs Meitou[/b], the open-source Kenshi client. Tested on Meitou 0.39.1. The first time, start with Play, not Continue.
 
-[h2]What you see[/h2]
+[h2]What the colours mean[/h2]
 [list]
-[*][b]Farms are outlined[/b]: green while growing, yellow when ready to harvest, red when something's wrong.
-[*][b]Labels[/b] over farms, machines, generators and batteries near the camera: growth and harvest progress, work progress, power and charge.
-[*][b]Problems in red[/b]: No water, Empty: Raw Iron, Output full, No power, No fuel, No wind, Broken.
+[*][b]Green:[/b] growing or working.
+[*][b]Yellow:[/b] ready to harvest, or nobody is working it.
+[*][b]Red:[/b] stuck. The label says why, like No water, No power, Output full or Broken.
 [/list]
+Labels also show growth, work progress, power and charge.
 
-It only shows things. It changes nothing in your game.
+It only shows things. Nothing in your game changes.
 
-Source and issues: https://github.com/sivert-io/meitou-alt-overview
-An unofficial community mod. The Meitou team didn't make it and doesn't endorse it.
+Source: https://github.com/sivert-io/meitou-alt-overview
+Unofficial. The Meitou team didn't make it and doesn't endorse it.
