@@ -2,6 +2,10 @@ Hold Alt to see what every farm and machine in your base is doing.
 
 [b]Needs Meitou[/b], the open-source Kenshi client. Tested on Meitou 0.39.1. The first time, start with Play, not Continue.
 
+[h2]How to use it[/h2]
+Hold [b]Alt[/b]. Let go and it's gone.
+[img]https://raw.githubusercontent.com/sivert-io/meitou-alt-overview/main/images/overview.jpg[/img]
+
 [h2]What the colours mean[/h2]
 [list]
 [*][b]Green:[/b] growing or working.
@@ -9,6 +13,7 @@ Hold Alt to see what every farm and machine in your base is doing.
 [*][b]Red:[/b] stuck. The label says why, like No water, No power, Output full or Broken.
 [/list]
 Labels also show growth, work progress, power and charge.
+[img]https://raw.githubusercontent.com/sivert-io/meitou-alt-overview/main/images/close.jpg[/img]
 
 It only shows things. Nothing in your game changes.
 

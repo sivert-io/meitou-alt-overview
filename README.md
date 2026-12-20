@@ -2,7 +2,7 @@
 
 Hold Alt to see your whole base at a glance: which crops are growing, which are ready, and which machines are stuck and why.
 
-<!-- screenshot: images/overview.png (a base with Alt held, farms outlined and labels showing) -->
+![A base with Alt held](images/overview.jpg)
 
 | | |
 |---|---|
@@ -37,7 +37,7 @@ Green means fine, yellow means it wants attention soon, red means something's wr
 
 **Farms are outlined** so you can find them, in the colour of their state.
 
-<!-- screenshot: images/farms.png (close-up of outlined farms with growth labels) -->
+![Outlined farms and machines with their labels](images/close.jpg)
 
 **Labels** float over every farm, machine, generator and battery near the camera.
 
@@ -52,8 +52,6 @@ Green means fine, yellow means it wants attention soon, red means something's wr
 | Battery | Charge 70%, yellow under 20%, red when empty |
 
 Machines with a problem get a red outline too. Lights and storage get nothing.
-
-<!-- screenshot: images/machines.png (machines with a red "Empty" label and a working one) -->
 
 ## Good to know
 
