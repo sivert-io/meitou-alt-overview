@@ -1,3 +1,5 @@
+![Meitou Alt Overview](images/banner.jpg)
+
 # Meitou Alt Overview
 
 Hold Alt to see your whole base at a glance: which crops are growing, which are ready, and which machines are stuck and why.
