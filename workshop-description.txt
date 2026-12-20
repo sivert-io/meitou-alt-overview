@@ -1,21 +1,44 @@
-Hold Alt to see what every farm and machine in your base is doing.
+[h1]Alt Overview[/h1]
+Hold Alt to see what every farm and machine in your base is doing. Let go and it's gone.
 
-[b]Needs Meitou[/b], the open-source Kenshi client. Tested on Meitou 0.39.1. The first time, start with Play, not Continue.
+[b]Needs Meitou[/b], the open-source Kenshi client. Tested on Meitou 0.39.1.
 
-[h2]How to use it[/h2]
-Hold [b]Alt[/b]. Let go and it's gone.
 [img]https://raw.githubusercontent.com/sivert-io/meitou-alt-overview/main/images/overview.jpg[/img]
 
-[h2]What the colours mean[/h2]
+[hr][/hr]
+
+[h2]Features[/h2]
+[list]
+[*][b]Outlines[/b] around every farm and labelled machine, coloured by how it's doing.
+[*][b]Farm labels:[/b] growth, harvest progress, and when it's ready.
+[*][b]Machine labels:[/b] work progress, who's on it, and what's wrong when it stops.
+[*][b]Power:[/b] generator output, fuel and wind, battery charge.
+[*][b]Nothing changes in your game.[/b] It only shows things.
+[/list]
+
+[hr][/hr]
+
+[h2]How to use it[/h2]
+Hold [b]Alt[/b] anywhere in your base.
+
+[h3]What the colours mean[/h3]
 [list]
 [*][b]Green:[/b] growing or working.
 [*][b]Yellow:[/b] ready to harvest, or nobody is working it.
 [*][b]Red:[/b] stuck. The label says why, like No water, No power, Output full or Broken.
 [/list]
-Labels also show growth, work progress, power and charge.
 [img]https://raw.githubusercontent.com/sivert-io/meitou-alt-overview/main/images/close.jpg[/img]
 
-It only shows things. Nothing in your game changes.
+[hr][/hr]
 
-Source: https://github.com/sivert-io/meitou-alt-overview
+[h2]Good to know[/h2]
+[list]
+[*]Labels show near where the camera is looking, so the screen stays readable. Zoom out to see more of the base.
+[*]When Alt isn't held, the mod does almost nothing.
+[*]The first time, start the game with Play, not Continue. Continue loads the mods your save was made with.
+[/list]
+
+Pairs well with [b]Meitou Work Manager[/b], which sends your people to fix what the labels show.
+
+Source: [url=https://github.com/sivert-io/meitou-alt-overview]github.com/sivert-io/meitou-alt-overview[/url]
 Unofficial. The Meitou team didn't make it and doesn't endorse it.

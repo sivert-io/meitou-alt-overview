@@ -59,7 +59,7 @@ Machines with a problem get a red outline too. Lights and storage get nothing.
 - Labels only show near where the camera is looking, so the screen stays readable. Outlines show on every farm.
 - While Alt is held the labels redraw every frame so they follow the camera. When Alt isn't held, the mod does almost nothing.
 
-Want your people to fix what the labels show? Try [Meitou Work Manager](https://github.com/sivert-io/meitou-work-manager).
+To have your people fix what the labels show, try [Meitou Work Manager](https://github.com/sivert-io/meitou-work-manager).
 
 <details>
 <summary><b>Releasing (for maintainers)</b></summary>
