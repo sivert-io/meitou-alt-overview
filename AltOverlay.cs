@@ -70,7 +70,7 @@ sealed class AltOverlay : IUiExtension
         foreach (var (machine, building) in _machines.OrderBy(x => Vector3.DistanceSquared(x.Building.Position, focus)))
         {
             var (state, colour, outline) = Describe(machine);
-            if (machine.Farm is not null || colour == Bad) frame.Outline(building.Id, colour);
+            frame.Outline(building.Id, colour);
 
             if (labels.Count >= MaxLabels || Vector3.Distance(building.Position, focus) > Range) continue;
             if (frame.Project(building.Position + new Vector3(0, 25, 0)) is not { } at) continue;
@@ -129,7 +129,7 @@ sealed class AltOverlay : IUiExtension
                 return ("Output full", Bad, Bad);
             case 2:
                 bool unworked = m.Operable && m.Operators == 0 && !m.IsAutomatic;
-                if (unworked) return ("No worker", Idle, Ready);
+                if (unworked) return ("No worker", Ready, Ready);
                 if (m.Function == 3) return ("Researching" + workers + low, Good, low.Length > 0 ? Ready : Good);
                 string progress = m.Output is { } o ? $" {(int)(Math.Clamp(o.Fill, 0, 1) * 100)}%" : "";
                 return ("Working" + progress + workers + low, Good, low.Length > 0 ? Ready : Good);
