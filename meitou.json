@@ -1,0 +1,8 @@
+{
+  "id": "sivert.altoverview",
+  "version": "0.1.0",
+  "apiVersion": 9,
+  "gameVersion": ">=0.39.0",
+  "assemblies": ["AltOverview.dll"],
+  "entry": "AltOverview.AltOverviewMod"
+}
