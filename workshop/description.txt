@@ -14,6 +14,7 @@ Hold Alt to see what every farm and machine in your base is doing. Let go and it
 [*][b]Machine labels:[/b] what's being made or researched, who's on it, and what's wrong when it stops.
 [*][b]Progress bars[/b] for crafting, research, machines, crops and batteries.
 [*][b]Power:[/b] generator output, fuel and wind, battery charge.
+[*][b]Prisoners:[/b] Loyalty and Despair over each of your cages, if you also have Meitou Recruit.
 [*][b]Nothing changes in your game.[/b] It only shows things.
 [/list]
 

@@ -82,7 +82,26 @@ sealed class AltOverlay : IUiExtension
             labels.Add(new Label(at, building.CustomName is { Length: > 0 } custom ? custom : building.Name, state, hex,
                 Progress(machine, snapshot.Research), outline == Bad ? _barBad : outline == Ready ? _barReady : _barGood));
         }
+        labels.AddRange(Prisoners(frame, focus));   // last, so they draw on top
         _labels = labels;
+    }
+
+    // Your prisoners, when the Recruit mod is loaded too: it leaves this list in the process, read each time since either mod may load first
+    List<Label> Prisoners(ModFrame frame, Vector3 focus)
+    {
+        var labels = new List<Label>();
+        if (AppDomain.CurrentDomain.GetData("sivert.recruit.prisoners.get") is not
+            Func<IReadOnlyList<(CharacterId Who, string Name, int Mode, bool Approved, bool Out, float Hunger, float Loyalty, float Despair, float HoursLeft)>> list) return labels;
+        foreach (var p in list())
+        {
+            if (frame.Snapshot.Cages.FirstOrDefault(c => c.Occupant == p.Who) is not { } cage || Vector3.Distance(cage.Position, focus) > Range) continue;
+            if (frame.Project(cage.Position + new Vector3(0, 25, 0)) is not { } at) continue;
+            bool ready = p.HoursLeft == 0;
+            var colour = ready ? Ready : p.Out ? Bad : Good;
+            string state = ready ? "Ready to join" : $"{(p.Out ? "Passed out  " : "")}Loyalty {p.Loyalty:0}%  Despair {p.Despair:0}%";
+            labels.Add(new Label(at, p.Name, state, Hex(colour), Math.Max(p.Loyalty, p.Despair) / 100, ready ? _barReady : p.Out ? _barBad : _barGood));
+        }
+        return labels;
     }
 
     // The state line, its outline colour and its text colour. Broken and power come first (a machine with no power does nothing else), then

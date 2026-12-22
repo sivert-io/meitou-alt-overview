@@ -63,8 +63,11 @@ Green means fine, yellow means it wants attention soon, red means something's wr
 | Generator | Power 80/100, Switched off |
 | Generator, red | No fuel, No wind |
 | Battery | Charge 70%, yellow under 20%, red when empty |
+| Prisoner in your cage | Loyalty 12%  Despair 64%, yellow for Ready to join, red when passed out |
 
-A **progress bar** sits under the label: the item on the bench, the research, a machine's next unit, a crop's growth or harvest, or a battery's charge.
+A **progress bar** sits under the label: the item on the bench, the research, a machine's next unit, a crop's growth or harvest, a battery's charge, or how close a prisoner is to joining.
+
+Prisoner labels need [Meitou Recruit](https://github.com/sivert-io/meitou-recruit).
 
 Machines with a problem get a red outline too. Lights and storage get nothing.
 
