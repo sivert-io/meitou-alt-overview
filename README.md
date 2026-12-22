@@ -83,6 +83,12 @@ Machines with a problem get a red outline too. Lights and storage get nothing.
 
 To have your people fix what the labels show, try [Meitou Work Manager](https://github.com/sivert-io/meitou-work-manager).
 
+## Something not working?
+
+- Check that the mod is on in the launcher, and that you started with **Play**.
+- No label on something? Move the camera closer. Lights and storage never get one.
+- Still stuck? [Open an issue](https://github.com/sivert-io/meitou-alt-overview/issues) with your Meitou version and what you see. A screenshot helps a lot.
+
 <details>
 <summary><b>Releasing (for maintainers)</b></summary>
 

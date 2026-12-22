@@ -1,9 +1,19 @@
 [h1]Alt Overview[/h1]
 Hold Alt to see what every farm and machine in your base is doing. Let go and it's gone.
 
-[b]Needs Meitou[/b], the open-source Kenshi client. Tested on Meitou 0.39.1 and 0.44.1.
+[b]Needs [url=https://github.com/VlcekM/MeitouClient]Meitou[/url][/b], the open-source Kenshi client. Tested on Meitou 0.39.1 and 0.44.1.
 
 [img]https://raw.githubusercontent.com/sivert-io/meitou-alt-overview/main/images/overview.jpg[/img]
+
+[hr][/hr]
+
+[h2]Install[/h2]
+[olist]
+[*]Get [url=https://github.com/VlcekM/MeitouClient]Meitou[/url] if you don't have it. This mod does nothing in normal Kenshi.
+[*]Subscribe here.
+[*]Turn on [b]AltOverview[/b] in the Meitou launcher's mod list.
+[*]Start with [b]Play[/b] and load your save. Don't use Continue the first time: it loads the mods your save was made with, so this one won't be on.
+[/olist]
 
 [hr][/hr]
 
@@ -45,7 +55,15 @@ With [b]Meitou Recruit[/b], every cage shows Loyalty and Despair. Yellow text me
 [list]
 [*]Labels show near where the camera is looking, so the screen stays readable. Zoom out to see more of the base.
 [*]When Alt isn't held, the mod does almost nothing.
-[*]The first time, start the game with Play, not Continue. Continue loads the mods your save was made with.
+[/list]
+
+[hr][/hr]
+
+[h2]Something not working?[/h2]
+[list]
+[*]Check that the mod is on in the launcher, and that you started with Play.
+[*]No label on something? Move the camera closer. Lights and storage never get one.
+[*]Still stuck? Leave a comment with your Meitou version and what you see. A screenshot helps a lot. You can also [url=https://github.com/sivert-io/meitou-alt-overview/issues]report it on GitHub[/url].
 [/list]
 
 [hr][/hr]
