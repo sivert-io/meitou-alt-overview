@@ -16,18 +16,18 @@ sealed class AltOverlay : IUiExtension
 {
     const float Range = 4000;        // only machines this close to the camera's focus get a label
     const int MaxLabels = 160;
-    const float LabelH = 34, CharW = 7.2f;
+    const float LabelH = 34, CharW = 7.2f, BarH = 7, BarMinW = 90;
 
     static readonly Vector4 Good = new(0.45f, 0.85f, 0.35f, 0.85f), Ready = new(0.95f, 0.80f, 0.25f, 0.9f), Bad = new(0.95f, 0.25f, 0.2f, 0.95f),
         Idle = new(0.6f, 0.6f, 0.6f, 0.5f);
 
-    sealed record Label(Vector2 At, string Name, string State, string Colour);
+    sealed record Label(Vector2 At, string Name, string State, string Colour, float? Progress, string BarStyle);
 
     // Built by the frame callback, drawn by the overlay; both run on the host's thread
     List<Label> _labels = [];
     WorldSnapshot? _cachedFor;
     List<(MachineSnapshot Machine, BuildingSnapshot Building)> _machines = [];
-    string _style = "";
+    string _style = "", _track = "", _barGood = "", _barReady = "", _barBad = "";
 
     public string Id => "altoverview";
 
@@ -40,6 +40,10 @@ sealed class AltOverlay : IUiExtension
             Background = new Vector4(0.05f, 0.04f, 0.035f, 0.78f), Text = new Vector4(0.93f, 0.91f, 0.86f, 1), TextAlign = "Center",
             FontName = "Kenshi_StandardFont_Medium", TextScale = 0.9f,
         });
+        _track = registration.RegisterStyle("alttrack", new UiStyle { Background = new Vector4(0.05f, 0.04f, 0.035f, 0.78f) });
+        _barGood = registration.RegisterStyle("altbargood", new UiStyle { Background = Good with { W = 1 } });
+        _barReady = registration.RegisterStyle("altbarready", new UiStyle { Background = Ready with { W = 1 } });
+        _barBad = registration.RegisterStyle("altbarbad", new UiStyle { Background = Bad with { W = 1 } });
         registration.Contribute(UiSlots.Overlay, Build);
     }
 
@@ -69,21 +73,23 @@ sealed class AltOverlay : IUiExtension
         var labels = new List<Label>();
         foreach (var (machine, building) in _machines.OrderBy(x => Vector3.DistanceSquared(x.Building.Position, focus)))
         {
-            var (state, colour, outline) = Describe(machine);
+            var (state, colour, outline) = Describe(machine, snapshot.Research);
             frame.Outline(building.Id, colour);
 
             if (labels.Count >= MaxLabels || Vector3.Distance(building.Position, focus) > Range) continue;
             if (frame.Project(building.Position + new Vector3(0, 25, 0)) is not { } at) continue;
             string hex = Hex(outline);
-            labels.Add(new Label(at, building.CustomName is { Length: > 0 } custom ? custom : building.Name, state, hex));
+            labels.Add(new Label(at, building.CustomName is { Length: > 0 } custom ? custom : building.Name, state, hex,
+                Progress(machine, snapshot.Research), outline == Bad ? _barBad : outline == Ready ? _barReady : _barGood));
         }
         _labels = labels;
     }
 
     // The state line, its outline colour and its text colour. Broken and power come first (a machine with no power does nothing else), then
     // farms by water, harvest and growth, generators and batteries by what they make or hold, then machines by status
-    static (string State, Vector4 Colour, Vector4 Text) Describe(MachineSnapshot m)
+    static (string State, Vector4 Colour, Vector4 Text) Describe(MachineSnapshot m, ResearchSnapshot research)
     {
+        string making = Making(m, research);
         if (m.Broken) return ("Broken", Bad, Bad);
 
         if (m.Power is { } power)
@@ -121,7 +127,7 @@ sealed class AltOverlay : IUiExtension
         {
             case 0 when m.Operable && m.Operators > 0:
                 // An empty input but someone still at it: the work already paid for (research, a craft) carries on
-                return ((m.Function == 3 ? "Researching" : "Working") + workers + low, Good, low.Length > 0 ? Ready : Good);
+                return (making + workers + low, Good, low.Length > 0 ? Ready : Good);
             case 0:
                 var empty = m.Inputs.Where(i => i.Count == 0 && i.Fill <= 0.001f && !i.Idle).Select(i => i.Name).Distinct().ToList();
                 return (empty.Count > 0 ? "Empty: " + string.Join(", ", empty) : "Empty", Bad, Bad);
@@ -130,12 +136,42 @@ sealed class AltOverlay : IUiExtension
             case 2:
                 bool unworked = m.Operable && m.Operators == 0 && !m.IsAutomatic;
                 if (unworked) return ("No worker", Ready, Ready);
-                if (m.Function == 3) return ("Researching" + workers + low, Good, low.Length > 0 ? Ready : Good);
+                if (m.Function == ResearchBench || m.Craft is { Queue.Count: > 0 }) return (making + workers + low, Good, low.Length > 0 ? Ready : Good);
                 string progress = m.Output is { } o ? $" {(int)(Math.Clamp(o.Fill, 0, 1) * 100)}%" : "";
                 return ("Working" + progress + workers + low, Good, low.Length > 0 ? Ready : Good);
             default:
                 return ("Idle" + workers + low, Idle, Idle);
         }
+    }
+
+    const int ResearchBench = 3;
+
+    // What a bench is on: "Researching Hydroponics 40%", "Making Fragment Axe 62%", or plain "Working"
+    static string Making(MachineSnapshot m, ResearchSnapshot research)
+    {
+        if (m.Function == ResearchBench)
+            return research.Queue.Count > 0 ? $"Researching {research.Queue[0].Name} {Percent(research.Queue[0].Progress)}" : "Researching";
+        return m.Craft is { Queue: { Count: > 0 } queue } ? $"Making {queue[0].Name} {Percent(queue[0].Progress)}" : "Working";
+    }
+
+    static string Percent(float share) => $"{(int)(Math.Clamp(share, 0, 1) * 100)}%";
+
+    // How far along it is, 0 to 1, for the bar under the label: the item on a bench, the research, a machine's next unit, a farm's growth or
+    // harvest, a battery's charge. Null when there is nothing under way
+    static float? Progress(MachineSnapshot m, ResearchSnapshot research)
+    {
+        if (m.Broken) return null;
+        if (m.Power is { Kind: PowerKind.Battery } battery) return battery.Store > 0 ? battery.Charge / battery.Store : null;
+        if (m.Power is { Kind: PowerKind.Generator }) return null;
+        if (m.Farm is { } f)
+        {
+            if (f.Status is FarmStatus.Harvest or FarmStatus.OutputFull) return f.Plants > 0 ? (float)f.Harvested / f.Plants : null;
+            float span = 1 - f.Start;
+            return span > 0.001f ? (f.Growth - f.Start) / span : f.Growth;
+        }
+        if (m.Function == ResearchBench) return research.Queue.Count > 0 ? research.Queue[0].Progress : null;
+        if (m.Craft is { } craft) return craft.Queue.Count > 0 ? craft.Queue[0].Progress : null;
+        return m.Status == 2 && m.Output is { } o ? o.Fill : null;
     }
 
     // A generator: switched off, out of fuel, out of its wind range, or what it makes against its rating
@@ -170,14 +206,19 @@ sealed class AltOverlay : IUiExtension
         for (int i = 0; i < _labels.Count; i++)
         {
             var l = _labels[i];
-            float w = MathF.Max(Width(frame, l.Name), Width(frame, l.State)) + 16;
-            float x = l.At.X - vp.X - w / 2, y = l.At.Y - vp.Y - LabelH;
+            float w = MathF.Max(MathF.Max(Width(frame, l.Name), Width(frame, l.State)) + 16, l.Progress is null ? 0 : BarMinW);
+            float x = l.At.X - vp.X - w / 2, y = l.At.Y - vp.Y - LabelH - (l.Progress is null ? 0 : BarH);
             if (x + w < 0 || y + LabelH < 0 || x > vp.Width || y > vp.Height) continue;
             root.Children.Add(new UiNode("l" + i, UiNodeKind.Label)
             {
                 Placement = new UiPlacement(w, LabelH, x, y), Style = _style, Pickable = false, Animated = true,
                 Text = $"{l.Name}\n{l.Colour}{l.State}",
             });
+            if (l.Progress is not { } progress) continue;
+            float full = w - 12, done = full * Math.Clamp(progress, 0, 1);
+            root.Children.Add(new UiNode("t" + i) { Placement = new UiPlacement(w, BarH, x, y + LabelH), Style = _track, Pickable = false, Animated = true });
+            if (done >= 1)
+                root.Children.Add(new UiNode("b" + i) { Placement = new UiPlacement(done, 3, x + 6, y + LabelH), Style = l.BarStyle, Pickable = false, Animated = true });
         }
         return root;
     }

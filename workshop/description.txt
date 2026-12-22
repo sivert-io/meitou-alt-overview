@@ -1,7 +1,7 @@
 [h1]Alt Overview[/h1]
 Hold Alt to see what every farm and machine in your base is doing. Let go and it's gone.
 
-[b]Needs Meitou[/b], the open-source Kenshi client. Tested on Meitou 0.39.1.
+[b]Needs Meitou[/b], the open-source Kenshi client. Tested on Meitou 0.39.1 and 0.44.1.
 
 [img]https://raw.githubusercontent.com/sivert-io/meitou-alt-overview/main/images/overview.jpg[/img]
 
@@ -11,7 +11,8 @@ Hold Alt to see what every farm and machine in your base is doing. Let go and it
 [list]
 [*][b]Outlines[/b] around every farm and labelled machine, coloured by how it's doing.
 [*][b]Farm labels:[/b] growth, harvest progress, and when it's ready.
-[*][b]Machine labels:[/b] work progress, who's on it, and what's wrong when it stops.
+[*][b]Machine labels:[/b] what's being made or researched, who's on it, and what's wrong when it stops.
+[*][b]Progress bars[/b] for crafting, research, machines, crops and batteries.
 [*][b]Power:[/b] generator output, fuel and wind, battery charge.
 [*][b]Nothing changes in your game.[/b] It only shows things.
 [/list]

@@ -8,7 +8,7 @@ Hold Alt to see your whole base at a glance: which crops are growing, which are 
 
 | | |
 |---|---|
-| **Tested on** | Meitou 0.39.1 (code-mod API 10) |
+| **Tested on** | Meitou 0.39.1 and 0.44.1 |
 | **License** | [PolyForm Noncommercial 1.0.0](LICENSE.md) |
 
 An unofficial community mod for [Meitou](https://github.com/VlcekM/MeitouClient), the open-source Kenshi client. The Meitou team didn't make it and doesn't endorse it.
@@ -57,11 +57,14 @@ Green means fine, yellow means it wants attention soon, red means something's wr
 |---|---|
 | Farm | Growing 45%, Harvesting 5/12, Ready to harvest 5/12 |
 | Farm, red | No water, Farm storage full |
-| Machine | Working 60% 1/2, Researching, No worker, Idle |
+| Machine | Working 60% 1/2, No worker, Idle |
+| Bench | Making Fragment Axe 62%, Researching Hydroponics 40% |
 | Machine, red | Empty: Raw Iron, Output full, No power, Broken |
 | Generator | Power 80/100, Switched off |
 | Generator, red | No fuel, No wind |
 | Battery | Charge 70%, yellow under 20%, red when empty |
+
+A **progress bar** sits under the label: the item on the bench, the research, a machine's next unit, a crop's growth or harvest, or a battery's charge.
 
 Machines with a problem get a red outline too. Lights and storage get nothing.
 
