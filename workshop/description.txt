@@ -31,6 +31,14 @@ Hold [b]Alt[/b] anywhere in your base.
 [/list]
 [img]https://raw.githubusercontent.com/sivert-io/meitou-alt-overview/main/images/close.jpg[/img]
 
+[h3]See how far along things are[/h3]
+The bar under a label fills up while they work.
+[img]https://raw.githubusercontent.com/sivert-io/meitou-alt-overview/main/images/progress.jpg[/img]
+
+[h3]Check on your prisoners[/h3]
+With [b]Meitou Recruit[/b], every cage shows Loyalty and Despair. Yellow text means they're ready to join.
+[img]https://raw.githubusercontent.com/sivert-io/meitou-alt-overview/main/images/prisoners.jpg[/img]
+
 [hr][/hr]
 
 [h2]Good to know[/h2]
@@ -40,7 +48,18 @@ Hold [b]Alt[/b] anywhere in your base.
 [*]The first time, start the game with Play, not Continue. Continue loads the mods your save was made with.
 [/list]
 
-Pairs well with [b]Meitou Work Manager[/b], which sends your people to fix what the labels show.
+[hr][/hr]
+
+[h2]My other mods[/h2]
+Each mod works on its own. They do a bit more together. [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3861093187]Get all three in one collection.[/url]
+
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3859914578][img]https://raw.githubusercontent.com/sivert-io/meitou-work-manager/main/images/banner.jpg[/img][/url]
+[b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3859914578]Meitou Work Manager[/url][/b]: Puts everyone in your base on the job they're best at. Sends your people to fix what the labels show.
+
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3859914666][img]https://raw.githubusercontent.com/sivert-io/meitou-recruit/main/images/banner.jpg[/img][/url]
+[b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3859914666]Meitou Recruit[/url][/b]: Pay people to join, or turn your prisoners into recruits. Adds labels for your prisoners.
+
+[hr][/hr]
 
 Source: [url=https://github.com/sivert-io/meitou-alt-overview]github.com/sivert-io/meitou-alt-overview[/url]
 Unofficial. The Meitou team didn't make it and doesn't endorse it.

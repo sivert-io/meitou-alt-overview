@@ -67,7 +67,11 @@ Green means fine, yellow means it wants attention soon, red means something's wr
 
 A **progress bar** sits under the label: the item on the bench, the research, a machine's next unit, a crop's growth or harvest, a battery's charge, or how close a prisoner is to joining.
 
+![A weapon bench with its progress bar](images/progress.jpg)
+
 Prisoner labels need [Meitou Recruit](https://github.com/sivert-io/meitou-recruit).
+
+![Prisoners with their Loyalty and Despair](images/prisoners.jpg)
 
 Machines with a problem get a red outline too. Lights and storage get nothing.
 
@@ -90,3 +94,15 @@ To have your people fix what the labels show, try [Meitou Work Manager](https://
 ## License
 
 [PolyForm Noncommercial 1.0.0](LICENSE.md). Free to use, share and change for anything noncommercial. Commercial use isn't allowed.
+
+## My other mods
+
+Each mod works on its own. They do a bit more together. [Get all three in one collection.](https://steamcommunity.com/sharedfiles/filedetails/?id=3861093187)
+
+[![Meitou Work Manager](https://raw.githubusercontent.com/sivert-io/meitou-work-manager/main/images/banner.jpg)](https://github.com/sivert-io/meitou-work-manager)
+
+**[Meitou Work Manager](https://github.com/sivert-io/meitou-work-manager)**: Puts everyone in your base on the job they're best at. Sends your people to fix what the labels show.
+
+[![Meitou Recruit](https://raw.githubusercontent.com/sivert-io/meitou-recruit/main/images/banner.jpg)](https://github.com/sivert-io/meitou-recruit)
+
+**[Meitou Recruit](https://github.com/sivert-io/meitou-recruit)**: Pay people to join, or turn your prisoners into recruits. Adds labels for your prisoners.
