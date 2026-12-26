@@ -10,4 +10,4 @@ if ($LASTEXITCODE -ne 0) { Write-Host "Build failed" -ForegroundColor Red; exit 
 $target = Join-Path $KenshiPath "mods\AltOverview"
 New-Item -ItemType Directory -Force $target | Out-Null
 Copy-Item "src\bin\Release\net11.0\AltOverview.dll", "mod\meitou.json", "mod\AltOverview.mod" $target -Force
-Write-Host "Installed to $target. Enable AltOverview in the launcher's mod list, then press Play (not Continue)." -ForegroundColor Green
+Write-Host "Installed to $target. Enable AltOverview in the launcher's mod list, then click Main menu (not Continue)." -ForegroundColor Green

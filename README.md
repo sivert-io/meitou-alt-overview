@@ -18,7 +18,9 @@ An unofficial community mod for [Meitou](https://github.com/VlcekM/MeitouClient)
 
 1. [Subscribe on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3859914152).
 2. Enable **AltOverview** in the Meitou launcher's mod list.
-3. Start with **Play** and load your save. **Continue** loads the mods the save was made with, so a newly enabled mod won't load.
+3. Click **Main menu** in the launcher and load your save from there. Don't use **Continue** the first time. It loads the mods your save was made with, so this one won't be on.
+
+![Main menu in the Meitou launcher, next to Continue](images/launcher.jpg)
 
 Steam keeps it up to date.
 
@@ -27,7 +29,7 @@ Steam keeps it up to date.
 
 1. Download **AltOverview.zip** from the [latest release](https://github.com/sivert-io/meitou-alt-overview/releases/latest).
 2. Unzip it into Kenshi's `mods` folder, so you get `Kenshi\mods\AltOverview\AltOverview.dll`. With Steam that's usually `C:\Program Files (x86)\Steam\steamapps\common\Kenshi\mods`.
-3. Enable it and start with **Play**, as above.
+3. Enable it and start with **Main menu**, as above.
 
 To update, close the game and unzip the new release over the old folder. The game locks the mod while it runs.
 
@@ -86,7 +88,7 @@ To have your people fix what the labels show, try [Meitou Work Manager](https://
 
 ## Something not working?
 
-- Check that the mod is on in the launcher, and that you started with **Play**.
+- Check that the mod is on in the launcher, and that you started with **Main menu**, not **Continue**.
 - No label on something? Move the camera closer. Lights and storage never get one.
 - Still stuck? [Open an issue](https://github.com/sivert-io/meitou-alt-overview/issues) with your Meitou version and what you see. A screenshot helps a lot.
 
