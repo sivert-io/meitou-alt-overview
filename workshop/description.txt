@@ -1,7 +1,7 @@
 [h1]Alt Overview[/h1]
 Hold Alt to see what every farm and machine in your base is doing. Let go and it's gone.
 
-[b]Needs [url=https://github.com/VlcekM/MeitouClient]Meitou[/url][/b], the open-source Kenshi client. Tested on Meitou 0.39.1 and 0.44.1.
+[b]Needs [url=https://github.com/VlcekM/MeitouClient]Meitou[/url][/b], the open-source Kenshi client. Tested on Meitou 0.45.0.
 
 [img]https://raw.githubusercontent.com/sivert-io/meitou-alt-overview/main/images/overview.jpg[/img]
 
