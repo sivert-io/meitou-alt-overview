@@ -8,6 +8,7 @@ Hold Alt to see your whole base at a glance: which crops are growing, which are 
 
 | | |
 |---|---|
+| **Website** | [mods.sivert.io/alt-overview](https://mods.sivert.io/alt-overview) |
 | **Tested on** | Meitou 0.45.0 |
 | **License** | [PolyForm Noncommercial 1.0.0](LICENSE.md) |
 
@@ -103,7 +104,7 @@ To have your people fix what the labels show, try [Meitou Work Manager](https://
 
 ## My other mods
 
-Each mod works on its own. They do a bit more together. [Get all three in one collection.](https://steamcommunity.com/sharedfiles/filedetails/?id=3861093187)
+Each mod works on its own. They do a bit more together. [Get all three in one collection.](https://steamcommunity.com/sharedfiles/filedetails/?id=3861093187) Or see them all at [mods.sivert.io](https://mods.sivert.io).
 
 [![Meitou Work Manager](https://raw.githubusercontent.com/sivert-io/meitou-work-manager/main/images/banner.jpg)](https://github.com/sivert-io/meitou-work-manager)
 

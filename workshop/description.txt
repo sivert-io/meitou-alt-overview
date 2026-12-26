@@ -79,5 +79,6 @@ Each mod works on its own. They do a bit more together. [url=https://steamcommun
 
 [hr][/hr]
 
+Guide with pictures and clips: [url=https://mods.sivert.io/alt-overview]mods.sivert.io/alt-overview[/url]
 Source: [url=https://github.com/sivert-io/meitou-alt-overview]github.com/sivert-io/meitou-alt-overview[/url]
 Unofficial. The Meitou team didn't make it and doesn't endorse it.
