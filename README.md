@@ -9,7 +9,7 @@ Hold Alt to see your whole base at a glance: which crops are growing, which are 
 | | |
 |---|---|
 | **Website** | [mods.sivert.io/alt-overview](https://mods.sivert.io/alt-overview) |
-| **Tested on** | Meitou 0.51.0 |
+| **Tested on** | Meitou 0.52.0 |
 | **License** | [PolyForm Noncommercial 1.0.0](LICENSE.md) |
 
 An unofficial community mod for [Meitou](https://github.com/VlcekM/MeitouClient), the open-source Kenshi client. The Meitou team didn't make it and doesn't endorse it.
