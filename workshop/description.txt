@@ -5,77 +5,45 @@ Hold Alt to see what every farm and machine in your base is doing. Let go and it
 
 [img]https://raw.githubusercontent.com/sivert-io/meitou-alt-overview/main/images/overview.jpg[/img]
 
+[b]For more details, pictures and help, visit [url=https://mods.sivert.io/alt-overview]mods.sivert.io/alt-overview[/url][/b]
+
+[hr][/hr]
+
+[h2]What it does[/h2]
+[list]
+[*][b]Green[/b] is growing or working. [b]Yellow[/b] is ready to harvest, or nobody is working it. [b]Red[/b] is stuck, and the label says why.
+[*][b]Farms:[/b] how far they've grown, and when they're ready.
+[*][b]Machines:[/b] what's being made, who's on it, and how far along it is.
+[*][b]Power:[/b] what your generators make and what's left in the batteries.
+[*][b]Only looks.[/b] Nothing changes in your game.
+[/list]
+
+[h2]How to start[/h2]
+Hold [b]Alt[/b] anywhere in your base.
+
+[hr][/hr]
+
+[h2]Works with[/h2]
+[list]
+[*][b]My other mods:[/b] all twelve work together. Each one works on its own too.
+[*][b]Fiefdom:[/b] works fine with it.
+[*][b]Meitou Recruit:[/b] every cage shows Loyalty and Despair too.
+[/list]
+Tested with Fiefdom 1.1.1. Does something clash with another mod? Tell me in a comment, and I'll look at it.
+
 [hr][/hr]
 
 [h2]Install[/h2]
 [olist]
 [*]Get [url=https://github.com/VlcekM/MeitouClient]Meitou[/url] if you don't have it. This mod does nothing in normal Kenshi.
-[*]Subscribe here.
-[*]Turn on [b]AltOverview[/b] in the Meitou launcher's mod list.
-[*]Click [b]Main menu[/b] in the launcher and load your save from there. Don't use Continue the first time: it loads the mods your save was made with, so this one won't be on.
+[*]Subscribe here, and turn on [b]AltOverview[/b] in the Meitou launcher's mod list.
+[*]Click [b]Main menu[/b] in the launcher and load your save from there. Don't use Continue the first time, or the mod won't be on.
 [/olist]
-[img]https://raw.githubusercontent.com/sivert-io/meitou-alt-overview/main/images/launcher.jpg[/img]
+
+Still not working? Look at [url=https://mods.sivert.io/alt-overview]the mod's page[/url], or leave a comment with your Meitou version and what you see.
 
 [hr][/hr]
-
-[h2]Features[/h2]
-[list]
-[*][b]Outlines[/b] around every farm and labelled machine, coloured by how it's doing.
-[*][b]Farm labels:[/b] growth, harvest progress, and when it's ready.
-[*][b]Machine labels:[/b] what's being made or researched, who's on it, and what's wrong when it stops.
-[*][b]Progress bars[/b] for crafting, research, machines, crops and batteries.
-[*][b]Power:[/b] generator output, fuel and wind, battery charge.
-[*][b]Prisoners:[/b] Loyalty and Despair over each of your cages, if you also have Meitou Recruit.
-[*][b]Nothing changes in your game.[/b] It only shows things.
-[/list]
-
-[hr][/hr]
-
-[h2]How to use it[/h2]
-Hold [b]Alt[/b] anywhere in your base.
-
-[h3]What the colours mean[/h3]
-[list]
-[*][b]Green:[/b] growing or working.
-[*][b]Yellow:[/b] ready to harvest, or nobody is working it.
-[*][b]Red:[/b] stuck. The label says why, like No water, No power, Output full or Broken.
-[/list]
-[img]https://raw.githubusercontent.com/sivert-io/meitou-alt-overview/main/images/close.jpg[/img]
-
-[h3]See how far along things are[/h3]
-The bar under a label fills up while they work.
-[img]https://raw.githubusercontent.com/sivert-io/meitou-alt-overview/main/images/progress.jpg[/img]
-
-[h3]Check on your prisoners[/h3]
-With [b]Meitou Recruit[/b], every cage shows Loyalty and Despair. Yellow text means they're ready to join.
-[img]https://raw.githubusercontent.com/sivert-io/meitou-alt-overview/main/images/prisoners.jpg[/img]
-
-[hr][/hr]
-
-[h2]Good to know[/h2]
-[list]
-[*]Labels show near where the camera is looking, so the screen stays readable. Zoom out to see more of the base.
-[*]When Alt isn't held, the mod does almost nothing.
-[/list]
-
-[hr][/hr]
-
-[h2]Something not working?[/h2]
-[list]
-[*]Check that the mod is on in the launcher, and that you started with [b]Main menu[/b], not Continue.
-[*]No label on something? Move the camera closer. Lights and storage never get one.
-[*]Still stuck? Leave a comment with your Meitou version and what you see. A screenshot helps a lot. You can also [url=https://github.com/sivert-io/meitou-alt-overview/issues]report it on GitHub[/url].
-[/list]
-
-[hr][/hr]
-
-[h2]My other mods[/h2]
-Each mod works on its own. [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3861093187]See them all in one collection.[/url]
 
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3861093187][img]https://raw.githubusercontent.com/sivert-io/meitou-work-manager/main/images/collection.jpg[/img][/url]
-
-[hr][/hr]
-
-Guide with pictures and clips: [url=https://mods.sivert.io/alt-overview]mods.sivert.io/alt-overview[/url]
-Source: [url=https://github.com/sivert-io/meitou-alt-overview]github.com/sivert-io/meitou-alt-overview[/url]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3861093187]All my mods in one collection[/url] - [url=https://github.com/sivert-io/meitou-alt-overview]Source code[/url]
 Unofficial. The Meitou team didn't make it and doesn't endorse it.
