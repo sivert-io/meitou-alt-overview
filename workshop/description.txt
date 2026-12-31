@@ -3,8 +3,6 @@ Hold Alt to see what every farm and machine in your base is doing. Let go and it
 
 [b]Needs [url=https://github.com/VlcekM/MeitouClient]Meitou[/url][/b], the open-source Kenshi client. Tested on Meitou 0.59.2.
 
-[img]https://raw.githubusercontent.com/sivert-io/meitou-alt-overview/main/images/overview.jpg[/img]
-
 [url=https://mods.sivert.io/alt-overview][img]https://raw.githubusercontent.com/sivert-io/meitou-work-manager/main/images/guide.jpg[/img][/url]
 [b]For more details, pictures and help, visit [url=https://mods.sivert.io/alt-overview]mods.sivert.io/alt-overview[/url][/b]
 
