@@ -127,7 +127,7 @@ sealed class AltOverlay : IUiExtension
         foreach (var b in snapshot.Buildings)
         {
             if (machines.Count == 0) break;
-            if (!machines.Remove(b.Id, out var here) || !b.Complete) continue;
+            if (!machines.Remove(b.Id, out var here) || !b.Complete || b.Owner != snapshot.Viewer.Faction) continue;      // not another clan's
             float distance = Vector3.Distance(b.Position, focus);
             foreach (var m in here) found.Add((distance, m, b));
         }
@@ -221,6 +221,13 @@ sealed class AltOverlay : IUiExtension
             return ($"Growing {growth}%" + low, Good, low.Length > 0 ? Ready : Good);
         }
 
+        // A bench nobody works at says it's empty, also when everything it needs is there
+        if (m.Status == 0 && m.Operators == 0 && !m.IsAutomatic && (m.Function == ResearchBench || m.Craft is not null))
+        {
+            if (m.Function == ResearchBench ? research.Queue.Count == 0 : m.Craft is not { Queue.Count: > 0 }) return ("Nothing queued", Idle, Idle);
+            if (m.Function == ResearchBench || !m.Inputs.Any(Empty)) return ("No worker", Ready, Ready);
+        }
+
         string workers = m.MaxOperators > 0 && m.Operable ? $"  {m.Operators}/{m.MaxOperators}" : "";
         switch (m.Status)
         {
@@ -228,7 +235,7 @@ sealed class AltOverlay : IUiExtension
                 // An empty input but someone still at it: the work already paid for (research, a craft) carries on
                 return (making + workers + low, Good, low.Length > 0 ? Ready : Good);
             case 0:
-                var empty = m.Inputs.Where(i => i.Count == 0 && i.Fill <= 0.001f && !i.Idle).Select(i => i.Name).Distinct().ToList();
+                var empty = m.Inputs.Where(Empty).Select(i => i.Name).Distinct().ToList();
                 return (empty.Count > 0 ? "Empty: " + string.Join(", ", empty) : "Empty", Bad, Bad);
             case 1:
                 return ("Output full", Bad, Bad);
@@ -244,6 +251,8 @@ sealed class AltOverlay : IUiExtension
     }
 
     const int ResearchBench = 3;
+
+    static bool Empty(MachineSlotView i) => i.Count == 0 && i.Fill <= 0.001f && !i.Idle;
 
     // What a bench is on: "Researching Hydroponics 40%", "Making Fragment Axe 62%", or plain "Working"
     static string Making(MachineSnapshot m, ResearchSnapshot research)
