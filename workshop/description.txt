@@ -18,7 +18,7 @@ Hold Alt to see what every farm and machine in your base is doing. Let go and it
 [/list]
 
 [h2]How to start[/h2]
-Hold [b]Alt[/b] anywhere in your base.
+Hold [b]Alt[/b] anywhere in your base. Want another key? Pick one in Settings > Controls > Key bindings, under Show the overview.
 
 [hr][/hr]
 

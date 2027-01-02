@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Numerics;
 using Meitou.Data.Ui;
+using Meitou.Game.Host.Input;
 using Meitou.Game.Ui;
 using Meitou.Modding;
 using Meitou.Simulation;
@@ -12,7 +13,7 @@ namespace AltOverview;
 // Hold Alt: every farm is outlined (green growing, yellow ready to harvest, red when something is wrong) and every farm and machine near the
 // camera gets a small label with its state: growth or work progress, and in red what is wrong (no water, an empty input, output full).
 // Display only; it reads the snapshot the screen shows and changes nothing
-sealed class AltOverlay : IUiExtension
+sealed class AltOverlay(ModKeyAction key) : IUiExtension
 {
     const float Range = 4000;        // only machines this close to the camera's focus get a label
     const int MaxLabels = 160;
@@ -58,7 +59,8 @@ sealed class AltOverlay : IUiExtension
 
     void Frame(ModFrame frame)
     {
-        if (!frame.Alt || frame.TextInputFocused || frame.TitleOpen || frame.BuildModeActive || frame.ModalOpen)
+        bool wanted = key.Keys.Count > 0 ? key.Held : frame.Alt;
+        if (!wanted || frame.TextInputFocused || frame.TitleOpen || frame.BuildModeActive || frame.ModalOpen)
         {
             if (_held)
             {
